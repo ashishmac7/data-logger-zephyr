@@ -1,0 +1,66 @@
+/dts-v1/;
+
+#include <st/l4/stm32l431Xc.dtsi>
+#include <st/l4/stm32l431r(b-c)tx-pinctrl.dtsi>
+
+/{
+    compatible = "team-tinkerers,data-logger-l431";
+    model = "Team Tinkerers Data Logger L431 v7";
+
+    chosen{
+        zephyr,sram = &sram0;
+        zephyr,flash = &flash0;
+        zephyr,console = &usart2;
+    };
+
+    aliases {
+        sd-led = &sdcard_led;
+    };
+
+    leds: leds{
+        compatible = "gpio-leds";
+        status = "okay";
+
+        gnss_led: gnss_led{
+            gpios = <&gpioc 13 GPIO_ACTIVE_HIGH>;
+            label = "GNSS LED";
+        };
+
+        sdcard_led: sdcard_led{
+            gpios = <&gpiob 1 GPIO_ACTIVE_HIGH>;
+            label = "SD Card LED";
+        };
+    };
+
+};
+
+&usart2{
+    status = "okay";
+    pinctrl-0 = <&usart2_tx_pa2 &usart2_rx_pa3 >;
+    pinctrl-names = "default";
+};
+
+&clk_hsi { status = "okay"; };
+
+&rcc{
+    status = "okay";
+    clocks = <&clk_hsi>;
+    ahb-prescaler = <1>;
+    clock-frequency = <DT_FREQ_M(16)>; /* = SYSCLK / AHB prescaler */
+    apb1-prescaler = <1>;
+    apb2-prescaler = <1>;
+};
+
+&i2c2{
+    status = "okay";
+    pinctrl-0 = <&i2c2_scl_pb10 &i2c2_sda_pb11>;
+    pinctrl-names = "default";
+    mpu6050: mpu6050@68{
+        compatible = "invensense,mpu6050";
+        reg = <0x68>;
+        label = "MPU6050";
+    };
+};
+
+
+

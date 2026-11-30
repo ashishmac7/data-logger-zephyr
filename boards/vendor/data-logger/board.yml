@@ -1,0 +1,15 @@
+board:
+  name: data_logger
+  full_name: Data Logger Board
+  vendor: Team-Tinkerers
+  revision:
+    format: major.minor.patch
+    default: "1.0.0"
+    exact: true
+    revisions:
+    - name: "1.0.0"
+      
+  socs:
+  - name: stm32l431xx
+    variants:
+    - name: stm32l431rc

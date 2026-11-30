@@ -1,0 +1,2 @@
+config BOARD_DATA_LOGGER
+    select SOC_STM32L431XX
